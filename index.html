@@ -674,37 +674,37 @@
     <div class="service-card">
       <span class="service-duration">4 Hours</span>
       <h3>Create a Resume — Resume Basics</h3>
-      <a href="#booking" class="service-link">Book this session →</a>
+      <a href="#booking" class="service-link" data-service="resume-basics">Book this session →</a>
     </div>
     <div class="service-card">
       <span class="service-duration">4 Hours</span>
       <h3>Resume Optimization — Advanced Strategies</h3>
-      <a href="#booking" class="service-link">Book this session →</a>
+      <a href="#booking" class="service-link" data-service="resume-optimization">Book this session →</a>
     </div>
     <div class="service-card">
       <span class="service-duration">3 Hours</span>
       <h3>Job Search Strategies</h3>
-      <a href="#booking" class="service-link">Book this session →</a>
+      <a href="#booking" class="service-link" data-service="job-search-strategies">Book this session →</a>
     </div>
     <div class="service-card">
       <span class="service-duration">4 Hours</span>
       <h3>Interview Prep</h3>
-      <a href="#booking" class="service-link">Book this session →</a>
+      <a href="#booking" class="service-link" data-service="interview-prep">Book this session →</a>
     </div>
     <div class="service-card">
       <span class="service-duration">4 Hours</span>
       <h3>Job Search and Application</h3>
-      <a href="#booking" class="service-link">Book this session →</a>
+      <a href="#booking" class="service-link" data-service="job-search-and-application">Book this session →</a>
     </div>
     <div class="service-card">
       <span class="service-duration">2 Hours</span>
       <h3>Job Fair Success</h3>
-      <a href="#booking" class="service-link">Book this session →</a>
+      <a href="#booking" class="service-link" data-service="job-fair-success">Book this session →</a>
     </div>
     <div class="service-card">
       <span class="service-duration">2 Hours</span>
       <h3>Career Advisement</h3>
-      <a href="#booking" class="service-link">Book this session →</a>
+      <a href="#booking" class="service-link" data-service="career-advisement">Book this session →</a>
     </div>
   </div>
 </section>
@@ -815,6 +815,25 @@
     } else {
       document.getElementById('calendlyFallbackLink').href = 'https://calendly.com/signup';
     }
+
+    // PER-SERVICE BOOKING LINKS — once you've created a Calendly Event
+    // Type for a service, paste its URL here and that service's
+    // "Book this session" button will jump straight to it instead of
+    // the generic booking section below. Leave blank to keep the
+    // current (working) scroll-to-booking behavior for that service.
+    var SERVICE_LINKS = {
+      "resume-basics": "",
+      "resume-optimization": "",
+      "job-search-strategies": "",
+      "interview-prep": "",
+      "job-search-and-application": "",
+      "job-fair-success": "",
+      "career-advisement": ""
+    };
+    document.querySelectorAll('[data-service]').forEach(function (link) {
+      var url = SERVICE_LINKS[link.getAttribute('data-service')];
+      if (url) { link.href = url; }
+    });
   })();
 </script>
 
