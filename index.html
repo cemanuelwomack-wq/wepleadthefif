@@ -45,19 +45,39 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 68px;
+    height: 104px;
     padding: 0 2rem;
     position: sticky;
     top: 0;
     z-index: 100;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.35);
   }
   .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 700;
     color: var(--white);
     text-decoration: none;
     letter-spacing: -0.3px;
+  }
+  .nav-logo img {
+    height: 78px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 4px 18px rgba(226,103,59,0.45));
+  }
+  .nav-logo .nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .nav-logo .nav-logo-text small {
+    font-family: system-ui, sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-top: 2px;
   }
   .nav-logo span { color: var(--terracotta-light); }
   .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
@@ -103,6 +123,32 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(217,164,65,0.16), transparent 70%);
     bottom: -140px; left: -80px;
+    pointer-events: none;
+  }
+
+  /* Large hero logo mark, with a faint "breaking chains into light" motif
+     behind it — a chain on the left dissolving into radiating lines,
+     echoing the mission without touching the actual brand mark itself. */
+  .hero-mark {
+    position: relative;
+    z-index: 1;
+    width: 168px;
+    margin: 0 auto 18px;
+  }
+  .hero-mark img {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 8px 40px rgba(226,103,59,0.5));
+  }
+  .hero-chain-motif {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    width: 720px;
+    max-width: 160vw;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
     pointer-events: none;
   }
 
@@ -418,13 +464,23 @@
     .footer-top { grid-template-columns: 1fr; }
     .footer-bottom { justify-content: center; text-align: center; }
     .team-photo { width: 136px; height: 136px; }
+    nav.primary { height: 76px; padding: 0 1.2rem; }
+    .nav-logo img { height: 54px; }
+    .nav-logo .nav-logo-text small { display: none; }
+    .hero-mark { width: 120px; }
   }
 </style>
 </head>
 <body>
 
 <nav class="primary">
-  <a href="#top" class="nav-logo">Free<span>Indeed</span> Foundation</a>
+  <a href="#top" class="nav-logo">
+    <img src="assets/brand/fif-logo-crop.png" alt="FIF flame logo">
+    <div class="nav-logo-text">
+      <strong>Free<span>Indeed</span> Foundation</strong>
+      <small>We Lead the FIF</small>
+    </div>
+  </a>
   <ul class="nav-links">
     <li><a href="#mission">About</a></li>
     <li><a href="#services">Services</a></li>
@@ -435,6 +491,43 @@
 </nav>
 
 <header class="hero" id="top">
+  <!-- Decorative motif: a chain snapping open on the left, dissolving into
+       radiating light on the right — echoes "breaking free toward
+       financial independence" without altering the real FIF brand mark. -->
+  <svg class="hero-chain-motif" viewBox="0 0 720 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="rayGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#E2673B" stop-opacity="0.9"/>
+        <stop offset="55%" stop-color="#D9A441" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#D9A441" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- intact chain links -->
+    <g stroke="rgba(255,255,255,0.28)" stroke-width="6">
+      <ellipse cx="90"  cy="150" rx="34" ry="20" transform="rotate(20 90 150)"/>
+      <ellipse cx="150" cy="150" rx="34" ry="20" transform="rotate(-20 150 150)"/>
+      <ellipse cx="210" cy="150" rx="34" ry="20" transform="rotate(20 210 150)"/>
+    </g>
+    <!-- snapped link, pulled apart -->
+    <g stroke="rgba(255,255,255,0.28)" stroke-width="6" stroke-linecap="round">
+      <path d="M 248 132 A 22 15 -20 0 1 262 110"/>
+      <path d="M 296 168 A 22 15 -20 0 1 282 192"/>
+    </g>
+    <!-- radiating light / flame burst from the break -->
+    <g stroke="url(#rayGrad)" stroke-width="4" stroke-linecap="round">
+      <line x1="272" y1="150" x2="430" y2="150"/>
+      <line x1="270" y1="150" x2="410" y2="80"/>
+      <line x1="270" y1="150" x2="410" y2="220"/>
+      <line x1="268" y1="150" x2="370" y2="40"/>
+      <line x1="268" y1="150" x2="370" y2="260"/>
+      <line x1="266" y1="150" x2="330" y2="20"/>
+      <line x1="266" y1="150" x2="330" y2="280"/>
+    </g>
+  </svg>
+
+  <div class="hero-mark">
+    <img src="assets/brand/fif-logo-crop.png" alt="Free Indeed Foundation flame logo">
+  </div>
   <div class="hero-eyebrow">We Lead the FIF</div>
   <h1>Breaking cycles of incarceration, <em>together</em>.</h1>
   <p class="lede">
@@ -640,7 +733,7 @@
     <div class="team-card">
       <div class="team-photo"><img src="assets/team/lenox-ramsey.jpg" alt="Lenox Ramsey"></div>
       <div class="team-name">Lenox Ramsey</div>
-      <div class="team-role">Co-Founder</div>
+      <div class="team-role">Co-Founder &amp; Creative Director</div>
       <p class="team-bio">
         "My life is dedicated to dismantling the prison industrial complex.
         While I am aware that this momentous change in how we view and
@@ -650,17 +743,17 @@
     </div>
 
     <div class="team-card">
-      <div class="team-photo"><img src="assets/team/christian-womack.jpg" alt="Christian Womack"></div>
-      <div class="team-name">Christian Womack</div>
-      <div class="team-role">Program Assistant</div>
+      <div class="team-photo"><img src="assets/team/christian-womack.jpg" alt="Christian Emanuel-Womack"></div>
+      <div class="team-name">Christian Emanuel-Womack</div>
+      <div class="team-role">Program Director</div>
       <p class="team-bio">
-        Christian supports FIF's programming and operations, works directly
-        with job seekers across all backgrounds to access employment, and
-        created HomeGuide NYC, a resource directory connecting New Yorkers
-        to housing, employment, and legal aid. He testified in support of
-        New York's Elder Parole Bill, believing direct service and policy
-        have to move together. B.A. in Social Sciences with a Public
-        Health specialization, Bard College.
+        Christian directs FIF's programming, works directly with job
+        seekers across all backgrounds to access employment, and created
+        HomeGuide NYC, a resource directory connecting New Yorkers to
+        housing, employment, and legal aid. He testified in support of New
+        York's Elder Parole Bill, believing direct service and policy have
+        to move together. B.A. in Social Sciences with a Public Health
+        specialization, Bard College.
       </p>
     </div>
 
