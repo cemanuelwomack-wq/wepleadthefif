@@ -1,14 +1,17 @@
 # assets/media/
 
-Drop your "See Our Work" video here as:
+The "See Our Work" section is a 3-video gallery. Current videos:
 
 ```
-assets/media/fif-story.mp4
+assets/media/health-department-hiring.mp4
+assets/media/resume-critique.mp4
+assets/media/woman-critique-of-resume.mp4
 ```
 
-That's the exact filename `index.html` already looks for — once it's in
-this folder, the placeholder poster on the site will play it automatically
-as visitors scroll to that section. No code changes needed.
+Each plays automatically (muted) as it scrolls into view and pauses when
+it scrolls out. To add or swap a video, copy one `.story-frame` block in
+`index.html`'s "See Our Work" section, point its `<source>` at a new file
+here, and update the label text.
 
 ## Recommended specs
 

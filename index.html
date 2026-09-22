@@ -195,7 +195,7 @@
 
   /* ── STORY / VIDEO (self-hosted, ambient autoplay on scroll) ── */
   .story { background: var(--navy); padding: 72px 2rem; }
-  .story-inner { max-width: 980px; margin: 0 auto; text-align: center; }
+  .story-inner { max-width: 1180px; margin: 0 auto; text-align: center; }
   .story .kicker {
     font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
     color: var(--gold); margin-bottom: 10px;
@@ -203,15 +203,19 @@
   .story h2 { font-family: Georgia, serif; font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
   .story p.sub { color: rgba(255,255,255,0.62); font-size: 15px; max-width: 560px; margin: 0 auto 36px; line-height: 1.7; }
 
+  .story-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
   .story-frame {
     position: relative;
-    max-width: 860px;
-    margin: 0 auto;
     aspect-ratio: 16 / 9;
-    border-radius: 20px;
+    border-radius: 18px;
     overflow: hidden;
     background: linear-gradient(135deg, var(--navy-mid), #10182a);
-    box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
     cursor: pointer;
   }
   .story-frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0d1424; }
@@ -228,7 +232,7 @@
   .story-poster.hidden { opacity: 0; pointer-events: none; }
 
   .play-btn {
-    width: 76px; height: 76px; border-radius: 50%;
+    width: 56px; height: 56px; border-radius: 50%;
     background: var(--terracotta);
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 8px 24px rgba(0,0,0,0.35);
@@ -238,12 +242,12 @@
   .play-btn::after {
     content: '';
     border-style: solid;
-    border-width: 13px 0 13px 22px;
+    border-width: 10px 0 10px 17px;
     border-color: transparent transparent transparent var(--white);
-    margin-left: 5px;
+    margin-left: 4px;
   }
-  .story-poster-label { font-family: Georgia, serif; font-size: 17px; color: var(--white); }
-  .story-poster-sub { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.4px; }
+  .story-poster-label { font-family: Georgia, serif; font-size: 14px; color: var(--white); padding: 0 16px; line-height: 1.4; }
+  .story-poster-sub { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.4px; }
 
   .mute-toggle {
     position: absolute; right: 16px; bottom: 16px; z-index: 2;
@@ -405,7 +409,7 @@
 
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
-    .story-frame { max-width: 100%; }
+    .story-gallery { grid-template-columns: 1fr; }
     .footer-top { grid-template-columns: 1fr 1fr; }
     .nav-links { display: none; }
   }
@@ -472,71 +476,94 @@
       a real job offer.
     </p>
 
-    <div class="story-frame" id="storyFrame">
+    <div class="story-gallery">
       <!--
-        SELF-HOSTED VIDEO — drop your file here:
-          assets/media/fif-story.mp4
-        See assets/media/README.md for specs + compression steps.
-
-        No YouTube branding, no autoplay ads, no third-party tracking
-        script loading on the homepage — just your footage.
+        SELF-HOSTED VIDEOS — each .story-frame below is self-contained;
+        add more by copying one block and pointing it at a new file in
+        assets/media/. See assets/media/README.md for specs.
       -->
-      <video id="storyVideo" muted loop playsinline preload="metadata">
-        <source src="assets/media/fif-story.mp4" type="video/mp4">
-        Your browser doesn't support embedded video.
-      </video>
-
-      <div class="story-poster" id="storyPoster">
-        <div class="play-btn"></div>
-        <div class="story-poster-label">Watch: Inside a FIF career advisement session</div>
-        <div class="story-poster-sub">NO ADS · NO TRACKING</div>
+      <div class="story-frame" data-story-frame>
+        <video muted loop playsinline preload="metadata">
+          <source src="assets/media/health-department-hiring.mp4" type="video/mp4">
+        </video>
+        <div class="story-poster">
+          <div class="play-btn"></div>
+          <div class="story-poster-label">Watch: A Health Department Hiring Event</div>
+          <div class="story-poster-sub">NO ADS · NO TRACKING</div>
+        </div>
+        <div class="story-playing-tag"><span class="dot"></span>Playing</div>
+        <button class="mute-toggle" aria-label="Unmute video">🔇</button>
       </div>
 
-      <div class="story-playing-tag" id="storyPlayingTag"><span class="dot"></span>Playing</div>
-      <button class="mute-toggle" id="storyMuteToggle" aria-label="Unmute video">🔇</button>
+      <div class="story-frame" data-story-frame>
+        <video muted loop playsinline preload="metadata">
+          <source src="assets/media/resume-critique.mp4" type="video/mp4">
+        </video>
+        <div class="story-poster">
+          <div class="play-btn"></div>
+          <div class="story-poster-label">Watch: A Resume Critique Session</div>
+          <div class="story-poster-sub">NO ADS · NO TRACKING</div>
+        </div>
+        <div class="story-playing-tag"><span class="dot"></span>Playing</div>
+        <button class="mute-toggle" aria-label="Unmute video">🔇</button>
+      </div>
+
+      <div class="story-frame" data-story-frame>
+        <video muted loop playsinline preload="metadata">
+          <source src="assets/media/woman-critique-of-resume.mp4" type="video/mp4">
+        </video>
+        <div class="story-poster">
+          <div class="play-btn"></div>
+          <div class="story-poster-label">Watch: A Client's Resume Critique</div>
+          <div class="story-poster-sub">NO ADS · NO TRACKING</div>
+        </div>
+        <div class="story-playing-tag"><span class="dot"></span>Playing</div>
+        <button class="mute-toggle" aria-label="Unmute video">🔇</button>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
   (function () {
-    var video   = document.getElementById('storyVideo');
-    var poster  = document.getElementById('storyPoster');
-    var frame   = document.getElementById('storyFrame');
-    var muteBtn = document.getElementById('storyMuteToggle');
-    var tag     = document.getElementById('storyPlayingTag');
-    var hasStartedOnce = false;
+    document.querySelectorAll('[data-story-frame]').forEach(function (frame) {
+      var video   = frame.querySelector('video');
+      var poster  = frame.querySelector('.story-poster');
+      var muteBtn = frame.querySelector('.mute-toggle');
+      var tag     = frame.querySelector('.story-playing-tag');
+      var hasStartedOnce = false;
 
-    video.addEventListener('playing', function () {
-      if (!hasStartedOnce) {
-        hasStartedOnce = true;
-        poster.classList.add('hidden');
-        muteBtn.classList.add('visible');
-        tag.classList.add('visible');
-      }
-    });
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          video.play().catch(function () { /* no file dropped in yet */ });
-        } else {
-          video.pause();
+      video.addEventListener('playing', function () {
+        if (!hasStartedOnce) {
+          hasStartedOnce = true;
+          poster.classList.add('hidden');
+          muteBtn.classList.add('visible');
+          tag.classList.add('visible');
         }
       });
-    }, { threshold: 0.5 });
-    observer.observe(frame);
 
-    muteBtn.addEventListener('click', function () {
-      video.muted = !video.muted;
-      muteBtn.textContent = video.muted ? '🔇' : '🔊';
-      muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
-    });
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            video.play().catch(function () { /* file missing or blocked */ });
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.5 });
+      observer.observe(frame);
 
-    frame.addEventListener('click', function (e) {
-      if (e.target === muteBtn) return;
-      if (video.paused) { video.play().catch(function () {}); }
-      else { video.pause(); }
+      muteBtn.addEventListener('click', function () {
+        video.muted = !video.muted;
+        muteBtn.textContent = video.muted ? '🔇' : '🔊';
+        muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+      });
+
+      frame.addEventListener('click', function (e) {
+        if (e.target === muteBtn) return;
+        if (video.paused) { video.play().catch(function () {}); }
+        else { video.pause(); }
+      });
     });
   })();
 </script>
@@ -681,7 +708,7 @@
   (function () {
     // Swap this for your real Calendly scheduling URL once the account
     // exists, e.g. "https://calendly.com/free-indeed-foundation"
-    var CALENDLY_URL = "https://calendly.com/YOUR-CALENDLY-USERNAME";
+    var CALENDLY_URL = "https://calendly.com/cemanuelwomack";
 
     var configured = CALENDLY_URL.indexOf('YOUR-CALENDLY-USERNAME') === -1;
     var frame = document.getElementById('calendlyFrame');
