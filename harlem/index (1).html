@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XT9MZJ0PKB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XT9MZJ0PKB');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Indeed Harlem</title>
+<meta name="claude:search" content="Sample website for a community outreach program serving people experiencing homelessness and substance use in Harlem, with a full-width video banner, bright color-block program bars, service cards that flood with color on hover, crisis numbers and ways to get involved. A second view is a weekly Data Center dashboard with KPI tiles, a trend chart and breakdowns, similar to social-network analytics pages. Nonprofit landing page and impact dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --ink:#17223B;--deep:#0F1628;
+  --lime:#DCFF69;--poppy:#FF4B00;--violet:#B482FF;--green:#3FD15A;--pink:#FFC8C3;--cream:#F5F0E6;
+  --bg:light-dark(#F5F0E6,#0F1628);--fg:light-dark(#17223B,#F3EEE4);--soft:light-dark(#4F5566,#B4BAC8);
+  --card:light-dark(#FFFFFF,#18213A);--line:light-dark(#E2DACB,#2A3554);--sand:light-dark(#EDE5D5,#141D33);
+  --s1:light-dark(#C9552B,#E36F45);--s2:light-dark(#3F6FC4,#6F95E0);--up:light-dark(#22743A,#6CC287);--down:light-dark(#B23A2A,#F08A7A);
+  --ease:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:900;line-height:1.04;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:22px;font-weight:700}
+a{color:inherit}img,video{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:64ch;margin:12px 0 0;font-size:17px}
+.small{font-size:13px;color:var(--soft)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* buttons: lime fill that floods poppy and widens on hover */
+.btn,button{font:700 15px Poppins,system-ui,sans-serif;text-transform:uppercase;min-height:48px;padding:12px 26px;border:2px solid transparent;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .4s var(--ease),color .4s var(--ease),padding .4s var(--ease),border-color .4s var(--ease)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.lime:hover{background:var(--poppy);color:var(--ink);padding-inline:38px}
+.btn.line{border-color:currentColor;color:#fff}
+.btn.line:hover{background:#fff;color:var(--ink);padding-inline:38px}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ink:hover{background:var(--lime);color:var(--ink);padding-inline:38px}
+
+/* header + color-block program bars */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:42px;height:42px;object-fit:cover;border-radius:50%}
+.brand b{font:900 19px Fraunces,Georgia,serif;display:block;line-height:1.1}
+.brand span{font-size:12.5px;color:#C9CFDC}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:13.5px;text-transform:uppercase;padding:12px;color:#fff;transition:color .3s}
+nav a:hover,nav a[aria-current=page]{color:var(--lime)}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pillars button{border-radius:0;min-height:40px;padding:8px;font-size:13.5px;color:var(--ink);border:0}
+.pillars button:hover,.pillars button[aria-pressed=true]{background:var(--ink)!important;color:var(--c)}
+@media(max-width:560px){.pillars button{font-size:12px;padding:6px 2px}}
+@media(max-width:700px){header{position:relative}html{scroll-padding-top:12px}nav a{padding:10px 8px}.top .btn{min-height:44px;padding:8px 16px}}
+
+/* hero video banner */
+.hero{position:relative;min-height:min(80vh,660px);display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--ink)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,40,.15) 0%,rgba(15,22,40,.5) 45%,rgba(15,22,40,.95) 100%),linear-gradient(90deg,rgba(15,22,40,.7) 0%,rgba(15,22,40,0) 70%)}
+.hero .in{position:relative;z-index:1;width:100%;max-width:1340px;padding:0 max(5vw,16px) clamp(30px,5vw,60px)}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:15ch}
+.hero p{font-size:18px;max-width:56ch;color:#E8EAF0;margin:16px 0 24px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.tag{position:absolute;z-index:1;top:14px;right:max(5vw,16px);font-size:13px;background:var(--pink);color:var(--ink);font-weight:600;padding:5px 12px;border-radius:999px}
+
+/* help strip */
+.help{background:var(--deep);color:#fff;padding:18px max(5vw,16px)}
+.help .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px}
+.help a{text-decoration:none;display:flex;flex-direction:column;padding:6px 0;transition:color .3s}
+.help b{font:800 22px Poppins,sans-serif;color:var(--lime);transition:color .3s}
+.help a:hover b{color:var(--poppy)}
+.help span{font-size:13.5px;color:#C9CFDC}
+
+/* glance: color-block stat tiles */
+.glance .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:center}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.blk{background:var(--c);color:var(--ink);border-radius:18px;padding:18px 20px;transition:transform .4s var(--ease),background-color .4s var(--ease),color .4s var(--ease)}
+.blk:hover{background:var(--ink);color:var(--c);transform:translateY(-4px)}
+.blk .v{font:900 clamp(36px,4.6vw,52px)/1 Fraunces,Georgia,serif;display:block;margin:6px 0}
+.blk .l{font-size:14px;font-weight:700}
+.blk .d{font-size:13px;font-weight:700}
+@media(max-width:780px){.glance .in{grid-template-columns:1fr}}
+
+/* services: cards flood with their program colour on hover */
+.services{background:var(--sand)}
+.svh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:28px}
+.svc{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:background-color .45s var(--ease),color .45s var(--ease),opacity .3s,transform .45s var(--ease)}
+.svc .ic{width:48px;height:48px;border-radius:50%;background:var(--c);display:grid;place-items:center;transition:background-color .45s var(--ease)}
+.svc .ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .45s}
+.svc p{margin:0;color:var(--soft);font-size:15px;transition:color .45s}
+.svc ul{margin:2px 0 0;padding-left:18px;font-size:14.5px}
+.svc li{margin:3px 0}
+.svc .when{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;font-weight:700;transition:border-color .45s}
+.svc:hover,.svc:focus-within{background:var(--c);color:var(--ink);transform:translateY(-4px)}
+.svc:hover p,.svc:focus-within p{color:var(--ink)}
+.svc:hover .ic{background:var(--ink)}.svc:hover .ic svg{stroke:var(--c)}
+.svc:hover .when{border-color:rgba(23,34,59,.3)}
+body[data-g] .svc:not(.on){opacity:.35}
+.chip{font-size:13.5px;font-weight:600;color:var(--soft)}
+
+/* steps */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.steps{display:grid;gap:10px;margin-top:24px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:14px;transition:background-color .4s var(--ease)}
+.step:hover{background:var(--card)}
+.step i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--ink);font:800 18px Poppins,sans-serif;font-style:normal}
+.step b{display:block;font:700 19px Fraunces,Georgia,serif}
+.step span{font-size:14.5px;color:var(--soft)}
+.vid{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3;margin:0}
+.vid.round{border-radius:50%;aspect-ratio:1;max-width:520px;margin-inline:auto;box-shadow:0 0 0 12px var(--lime)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.cap{font-size:13px;color:var(--soft);text-align:center;margin-top:16px}
+
+/* work gallery */
+.work{background:var(--ink);color:#fff}.work .lede{color:#C9CFDC}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:8px}
+.reel figure{margin:0;flex:0 0 min(86%,400px);scroll-snap-align:start}
+.reel .vid{border:4px solid var(--c);transition:border-color .4s}
+.reel figure:hover .vid{border-color:var(--lime)}
+.reel p{margin:8px 0 0;font-size:14.5px;color:#C9CFDC}
+.reelnav{display:flex;gap:8px;margin-top:12px}
+.reelnav button{background:var(--lime);color:var(--ink);width:48px;padding:0}
+.reelnav button:hover{background:var(--poppy)}
+
+/* involve: three colour blocks that invert on hover */
+.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.inv a{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--c);color:var(--ink);border-radius:18px;padding:26px;min-height:240px;transition:background-color .45s var(--ease),color .45s var(--ease)}
+.inv a:hover{background:var(--ink);color:var(--c)}
+.inv p{margin:0;font-size:15px}
+.inv .go{margin-top:auto;font-weight:800;text-transform:uppercase;font-size:14px}
+.say{background:var(--lime);color:var(--ink)}
+.say .in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.say h2{max-width:20ch}
+footer{background:var(--deep);color:#C9CFDC;font-size:14px}
+footer .in{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+footer a{transition:color .3s}footer a:hover{color:var(--lime)}
+
+/* data center */
+#dc{display:none}
+body.dcv #dc{display:block}body.dcv #home{display:none}
+.dctop{background:var(--ink);color:#fff}
+.dctop .in{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.dctop h1{font-size:clamp(30px,4.4vw,48px);max-width:22ch}
+.dctop .small{color:var(--lime);font-weight:600}
+.seg{display:inline-flex;background:var(--deep);border-radius:6px;padding:4px;gap:2px}
+.seg button{background:none;color:#C9CFDC;min-height:42px;padding:8px 14px;font-size:13.5px}
+.seg button:hover{color:var(--lime)}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px}
+.kpi{background:var(--card);border-radius:16px;padding:16px 18px;border:1px solid var(--line);transition:border-color .3s}
+.kpi:hover{border-color:var(--c)}
+.kpi .l{font-size:13.5px;color:var(--soft);font-weight:600;display:flex;gap:8px;align-items:center}
+.kpi .l::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.kpi .v{font:900 32px/1.1 Fraunces,Georgia,serif;display:block;margin-top:6px}
+.d{font-size:13px;font-weight:700;display:inline-flex;gap:4px;margin-top:4px}
+.d.up{color:var(--up)}.d.down{color:var(--down)}.d.flat{color:var(--soft)}
+.blk .d{color:inherit}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.panel h3{font-size:20px;margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.chartwrap{position:relative;margin-top:10px}
+#trend{width:100%;height:280px;display:block}
+#trend text{fill:var(--soft);font:12.5px Poppins,system-ui,sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:7px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-115%)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--s1);vertical-align:middle;margin-right:6px}
+.legend i.p{border-top:2px dashed var(--s2)}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:12px;background:var(--sand);border-radius:4px;overflow:hidden}
+.bar .f{height:100%;background:var(--s1);border-radius:0 4px 4px 0;transition:width .6s var(--ease)}
+.bar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.funnel .f{background:var(--s2)}
+.ms{list-style:none;padding:0;margin:10px 0 0}
+.ms li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.ms li b{font-size:13.5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody tr{transition:background-color .2s}tbody tr:hover{background:var(--sand)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.note{background:var(--pink);color:var(--ink);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <a class="brand" href="#top"><img src="../assets/brand/fif-logo-crop.png" alt="FIF flame logo"><div><b>Free Indeed Harlem</b><span>A Free Indeed Foundation program</span></div></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Our work</a>
+      <a href="#data-center" id="navdc">Data Center</a>
+      <a href="#involve">Get involved</a>
+    </nav>
+    <a class="btn lime" href="#help">Need help now</a>
+  </div>
+  <div class="pillars" id="pillars" role="group" aria-label="Programs"></div>
+</header>
+
+<main id="home">
+  <section class="hero" id="top" aria-label="Video banner">
+    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="../assets/media/health-department-hiring.mp4" type="video/mp4"></video>
+    <span class="tag">Placeholder clip until outreach footage is filmed</span>
+    <div class="in">
+      <h1>Outreach, recovery and a way home for Harlem</h1>
+      <p>We walk Central and East Harlem every week, meeting people living outside or struggling with drugs and alcohol, and we stay with them from a first meal to a bed, treatment and work.</p>
+      <div class="row"><a class="btn lime" href="#involve">Walk with us</a><a class="btn line" href="#data-center">This week's numbers</a></div>
+    </div>
+  </section>
+
+  <section class="help" id="help" aria-label="Get help now">
+    <div class="in">
+      <a href="tel:911"><b>911</b><span>Overdose or medical emergency. Ask for an ambulance.</span></a>
+      <a href="tel:988"><b>988</b><span>Call or text the Suicide &amp; Crisis Lifeline, any time.</span></a>
+      <a href="tel:311"><b>311</b><span>Ask for street homeless outreach to check on someone outside.</span></a>
+      <a href="tel:18778467369"><b>1-877-846-7369</b><span>NYS HOPEline (877-8-HOPENY) for addiction help, 24/7.</span></a>
+    </div>
+  </section>
+
+  <section class="band glance" aria-label="This week at a glance">
+    <div class="in">
+      <div>
+        <h2>This week on the street</h2>
+        <p class="lede" id="gl-sub">Every number on this site updates each Monday from our weekly log.</p>
+        <p style="margin-top:20px"><a class="btn ink" href="#data-center">Open the Data Center</a></p>
+      </div>
+      <div><div class="blocks" id="gl"></div><p class="small" style="margin:10px 0 0">Sample numbers for illustration, not real results.</p></div>
+    </div>
+  </section>
+
+  <section class="band services" id="services">
+    <div class="in">
+      <div class="svh">
+        <div>
+          <h2>What we do, and what it looks like</h2>
+          <p class="lede">Every service starts with the same promise: we ask what you need, we don't judge, and we come back. Free Indeed's career work is still here as the last step home.</p>
+        </div>
+        <span class="chip" id="chip">Pick a program in the colored bar to focus it.</span>
+      </div>
+      <div class="grid" id="svcs"></div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="How a first contact works">
+    <div class="in split">
+      <div>
+        <h2>How a first contact works</h2>
+        <p class="lede">Outreach teams work in pairs on a set route, so people know when to expect us.</p>
+        <div class="steps" id="steps"></div>
+      </div>
+      <div>
+        <figure class="vid round"><video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="../assets/media/resume-critique.mp4" type="video/mp4"></video></figure>
+        <p class="cap">Placeholder clip: swap in a Saturday outreach walk</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band work" id="work">
+    <div class="in">
+      <h2>Our work, on camera</h2>
+      <p class="lede">Short clips from the field. Faces are only shown with written permission; everyone else is filmed from behind or blurred.</p>
+      <div class="reel" id="reel" tabindex="0" aria-label="Video gallery">
+        <figure style="--c:var(--poppy)"><div class="vid"><video muted loop playsinline preload="metadata" controls><source src="../assets/media/woman-critique-of-resume.mp4" type="video/mp4"></video></div><p>Placeholder: résumé session from FIF's career program</p></figure>
+        <figure style="--c:var(--violet)"><div class="vid"><video muted loop playsinline preload="metadata" controls><source src="../assets/media/health-department-hiring.mp4" type="video/mp4"></video></div><p>Placeholder: hiring event footage</p></figure>
+        <figure style="--c:var(--pink)"><div class="vid"><video muted loop playsinline preload="metadata" controls><source src="../assets/media/resume-critique.mp4" type="video/mp4"></video></div><p>Placeholder: one-on-one advisement</p></figure>
+      </div>
+      <div class="reelnav"><button id="rp" aria-label="Previous video">&larr;</button><button id="rn" aria-label="Next video">&rarr;</button></div>
+    </div>
+  </section>
+
+  <section class="band" id="involve">
+    <div class="in">
+      <h2>Walk with us</h2>
+      <p class="lede">Most of what we do runs on volunteers, donated supplies and partners who already do this well.</p>
+      <div class="inv">
+        <a href="#involve" style="--c:var(--poppy)"><h3>Volunteer</h3><p>Join a Saturday outreach walk or the meal table. Every volunteer does a short orientation and walks with an experienced lead first.</p><span class="go">Sign up &rarr;</span></a>
+        <a href="#involve" style="--c:var(--violet)"><h3>Give supplies</h3><p>Most needed in winter: new socks, hand warmers, hats, gloves, travel-size hygiene items and sealed water.</p><span class="go">See the list &rarr;</span></a>
+        <a href="#involve" style="--c:var(--green)"><h3>Partner</h3><p>Shelters, treatment programs, clinics and employers: we bring people to your door ready for intake, and follow up after.</p><span class="go">Work with us &rarr;</span></a>
+      </div>
+      <p class="small" style="margin-top:18px">Contact: outreach@wepleadthefif.org (sample address)</p>
+    </div>
+  </section>
+
+  <section class="band say" aria-label="Join">
+    <div class="in">
+      <h2>Nobody gets better alone. Come walk a route with us.</h2>
+      <a class="btn ink" href="#involve">Get involved</a>
+    </div>
+  </section>
+</main>
+
+<main id="dc" aria-label="Data Center">
+  <section class="band dctop">
+    <div class="in">
+      <div>
+        <p class="small" id="dc-when" style="margin:0 0 8px"></p>
+        <h1 id="dc-h">Data Center</h1>
+      </div>
+      <div class="seg" role="group" aria-label="Time range" id="seg">
+        <button data-r="4" aria-pressed="false">4 weeks</button>
+        <button data-r="12" aria-pressed="true">12 weeks</button>
+        <button data-r="26" aria-pressed="false">26 weeks</button>
+      </div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:24px">
+    <div class="in">
+      <p class="small" style="margin:0 0 10px">Sample numbers for illustration, not real results. Changes compare with the previous period of the same length.</p>
+      <div class="tiles" id="tiles"></div>
+
+      <div class="panel" style="margin-top:14px">
+        <h3>People reached each week</h3>
+        <div class="legend"><span><i></i>This period</span><span><i class="p"></i>Previous period</span></div>
+        <div class="chartwrap"><svg id="trend" role="img" aria-label="Line chart of people reached each week"></svg><div class="tip" id="tip"></div></div>
+      </div>
+
+      <div class="two">
+        <div class="panel"><h3>Contacts by service</h3><div class="bars" id="bsvc"></div></div>
+        <div class="panel"><h3>People reached by neighborhood</h3><div class="bars" id="barea"></div><p class="small" style="margin:10px 0 0">Groups under 10 show as &lt;10 so no one can be identified.</p></div>
+      </div>
+      <div class="two">
+        <div class="panel funnel"><h3>From first hello to staying housed</h3><div class="bars" id="bfun"></div></div>
+        <div class="panel"><h3>Milestones</h3><ul class="ms" id="ms"></ul></div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <h3>Weekly log</h3>
+        <div class="scroll"><table id="log"></table></div>
+      </div>
+
+      <div class="note"><b>How this page stays current.</b> All numbers come from one file, <code>data.js</code>. Each Monday, add last week's row (totals only, no names) and republish; every tile, chart and table updates itself.</div>
+      <details>
+        <summary>Try it with your own numbers</summary>
+        <p class="small">Paste data in the same shape as <code>data.js</code> and press Apply. Nothing leaves your browser.</p>
+        <textarea id="paste" aria-label="Paste JSON data"></textarea>
+        <p><button class="btn ink" id="apply">Apply</button> <span class="small" id="perr"></span></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <span>Free Indeed Harlem is a sample concept page for a program of the Free Indeed Foundation.</span>
+    <a href="https://cemanuelwomack-wq.github.io/wepleadthefif/">Free Indeed Foundation main site</a>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=n=>Number(n).toLocaleString("en-US");
+const G={out:["Outreach","var(--poppy)"],rec:["Recovery","var(--violet)"],hou:["Housing","var(--green)"],wrk:["Work & family","var(--lime)"]};
+const ico={
+  walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l3-4 4 2 3 3M11 8l-1 5"/>',
+  meal:'<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v8M8 12h8"/>',
+  hands:'<path d="M7 11l3-3 3 3M10 8v9M17 13l-3 3-3-3M14 16V7"/>',
+  home:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+  id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-2 5-2 6 0M14 10h4M14 13h3"/>',
+  brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+  family:'<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><path d="M3 20c0-4 2.5-6 5-6s5 2 5 6M11 20c0-4 2.5-6 5-6s5 2 5 6"/>'};
+const SVCS=[
+  ["out","walk","Street outreach walks","Pairs of trained volunteers walk the same routes each week so people know when to find us.",["Water, socks and a warm drink first","Ask what someone needs today","Same-day follow-up on any referral"],"Tue and Thu evenings, Sat mornings"],
+  ["out","meal","Meals and hygiene","A Saturday table with a hot meal, a hygiene kit and seasonal gear, with no forms to fill in.",["Hot meal and sealed water","Hygiene kit and clean socks","Coats, hats and gloves in winter"],"Saturdays, 11am to 2pm"],
+  ["rec","shield","Overdose prevention","Naloxone training and kits through a state-registered partner program, offered without judgment.",["Learn to spot and reverse an overdose","Take home a naloxone kit","Fentanyl test strips where allowed"],"Every outreach walk, plus monthly trainings"],
+  ["rec","hands","Recovery support","Peer-led circles and a warm hand-off to licensed treatment, so no one goes to intake alone.",["Weekly recovery circle","Help booking detox or treatment","Someone to ride with you to intake"],"Wednesdays at 6pm, plus on request"],
+  ["hou","home","Housing navigation","Step-by-step help from the street to shelter and into permanent housing, tracking every deadline.",["Shelter intake and safe haven referrals","Voucher and supportive housing paperwork","Reminders before every appointment"],"By appointment, Monday to Friday"],
+  ["hou","id","IDs and benefits","Replacing lost documents and applying for the benefits people are already owed.",["Birth certificate, state ID and IDNYC","SNAP, Medicaid and cash assistance","Help getting a working phone"],"Walk-in hours on Thursdays"],
+  ["wrk","brief","Work and reentry","Free Indeed's career pathways: résumés, interview prep, training grants and job fairs.",["Résumé and interview coaching","Training grant applications","Introductions to fair-chance employers"],"Workshops every week"],
+  ["wrk","family","Family support","Circles for parents, partners and children of people facing addiction, homelessness or incarceration.",["Monthly family circle","Help understanding treatment and court steps","Referrals for counseling"],"Last Sunday of each month"]];
+$("svcs").innerHTML=SVCS.map(([g,i,t,p,l,w])=>`<article class="svc" data-g="${g}" style="--c:${G[g][1]}" tabindex="0"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[i]}</svg></div><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><div class="when">${G[g][0]} · ${w}</div></article>`).join("");
+$("pillars").innerHTML=Object.entries(G).map(([k,[l,c]])=>`<button data-g="${k}" style="background:${c};--c:${c}" aria-pressed="false">${l}</button>`).join("");
+$("pillars").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  const on=document.body.dataset.g!==b.dataset.g;
+  if(on)document.body.dataset.g=b.dataset.g;else delete document.body.dataset.g;
+  [...$("pillars").children].forEach(x=>x.setAttribute("aria-pressed",on&&x===b));
+  document.querySelectorAll(".svc").forEach(s=>s.classList.toggle("on",on&&s.dataset.g===b.dataset.g));
+  $("chip").textContent=on?`Showing ${G[b.dataset.g][0]}. Tap it again to show everything.`:"Pick a program in the colored bar to focus it.";
+  if(location.hash==="#data-center")location.hash="services";else $("services").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+const STEPS=[["Say hello","Offer water, socks or a meal. No questions required.","var(--poppy)"],["Listen","Ask what would help today, in their words.","var(--pink)"],["Make one connection","A bed, a detox slot, an ID appointment or a meal.","var(--violet)"],["Walk with them","Go along to intake when they want company.","var(--green)"],["Come back","Follow up within 72 hours, same place and time.","var(--lime)"]];
+$("steps").innerHTML=STEPS.map(([b,s,c],i)=>`<div class="step"><i style="--c:${c}">${i+1}</i><div><b>${b}</b><span>${s}</span></div></div>`).join("");
+
+/* reel */
+const reel=$("reel"),fig=[...reel.querySelectorAll("figure")];
+const cur=()=>{const x=reel.scrollLeft;let k=0;fig.forEach((f,i)=>{if(f.offsetLeft-reel.offsetLeft<=x+10)k=i});return k};
+const go=d=>{const k=Math.max(0,Math.min(fig.length-1,cur()+d));reel.scrollTo({left:fig[k].offsetLeft-reel.offsetLeft,behavior:"smooth"})};
+$("rp").onclick=()=>go(-1);$("rn").onclick=()=>go(1);
+reel.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
+
+/* data */
+let D=null,R=12;
+const KEYS=[["reached","People reached","var(--poppy)"],["engaged","Engaged 2+ times","var(--pink)"],["connected","Moved into shelter or housing","var(--green)"],["treatment","Started treatment or recovery","var(--violet)"],["naloxone","Naloxone kits given","var(--violet)"],["meals","Meals served","var(--poppy)"],["volunteerHours","Volunteer hours","var(--lime)"]];
+const SV={outreach:"Street outreach",meals:"Meals and hygiene",harm:"Overdose prevention",recovery:"Recovery support",housing:"Housing navigation",ids:"IDs and benefits",work:"Work and reentry",families:"Family support"};
+const sum=(ws,k)=>ws.reduce((a,w)=>a+(+w[k]||0),0);
+const delta=(a,b)=>{if(!b)return '<span class="d flat">New</span>';const p=Math.round((a-b)/b*100);return p>0?`<span class="d up">▲ ${p}%</span>`:p<0?`<span class="d down">▼ ${-p}%</span>`:'<span class="d flat">No change</span>'};
+const sup=n=>n>0&&n<10?"<10":nf(n);
+const dateOf=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
+const md=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+
+function glance(){
+  const w=D.weeks,a=w[w.length-1],b=w[w.length-2]||{};
+  const pct=(x,y)=>{if(!y)return"New this week";const p=Math.round((x-y)/y*100);return p>0?`▲ ${p}% on last week`:p<0?`▼ ${-p}% on last week`:"Same as last week"};
+  $("gl").innerHTML=KEYS.slice(0,4).map(([k,l,c])=>`<div class="blk" style="--c:${c}"><span class="l">${l}</span><span class="v">${esc(nf(a[k]))}</span><span class="d">${pct(a[k],b[k])}</span></div>`).join("");
+  const s=dateOf(a.week),e=new Date(s);e.setDate(e.getDate()+6);
+  $("gl-sub").textContent=`Week of ${md(s)} to ${md(e)}. Every number on this site updates each Monday from our weekly log.`;
+}
+
+function dash(){
+  const all=D.weeks,n=Math.min(R,all.length),cur=all.slice(-n),prev=all.slice(-2*n,-n);
+  const s=dateOf(cur[0].week),e=dateOf(cur[n-1].week);e.setDate(e.getDate()+6);
+  $("dc-when").textContent=`${md(s)} to ${md(e)}, ${e.getFullYear()} · updated ${md(dateOf(D.updated))} · refreshed every Monday`;
+  const r=sum(cur,"reached"),rp=sum(prev,"reached"),p=prev.length===n&&rp?Math.round((r-rp)/rp*100):null;
+  $("dc-h").textContent=p==null?`${nf(r)} people reached in ${n} weeks`:`${nf(r)} people reached in ${n} weeks, ${p>=0?"up":"down"} ${Math.abs(p)}% on the period before`;
+  $("tiles").innerHTML=KEYS.map(([k,l,c])=>`<div class="kpi" style="--c:${c}"><span class="l">${l}</span><span class="v">${esc(nf(sum(cur,k)))}</span>${prev.length===n?delta(sum(cur,k),sum(prev,k)):'<span class="d flat">No earlier data</span>'}</div>`).join("");
+  bars("bsvc",Object.keys(SV).map(k=>[SV[k],cur.reduce((a,w)=>a+(+w.services?.[k]||0),0)]).sort((a,b)=>b[1]-a[1]));
+  const ar={};cur.forEach(w=>Object.entries(w.areas||{}).forEach(([k,v])=>ar[k]=(ar[k]||0)+(+v||0)));
+  bars("barea",Object.entries(ar).sort((a,b)=>b[1]-a[1]),true);
+  bars("bfun",[["Reached",r],["Engaged 2+ times",sum(cur,"engaged")],["Referred to a service",sum(cur,"referred")],["Moved into shelter or housing",sum(cur,"connected")],["Still housed after 30 days",sum(cur,"retained30")]]);
+  $("ms").innerHTML=(D.milestones||[]).map(m=>`<li><b>${esc(md(dateOf(m.date)))}</b><span>${esc(m.text)}</span></li>`).join("");
+  const cols=[["week","Week of"],...KEYS];
+  $("log").innerHTML=`<thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${cur.slice().reverse().map(w=>`<tr>${cols.map(([k])=>`<td>${k==="week"?esc(md(dateOf(w.week))):esc(nf(w[k]))}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  draw();
+}
+function bars(id,rows,s){const mx=Math.max(1,...rows.map(r=>r[1]));
+  $(id).innerHTML=rows.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><div class="t"><div class="f" style="width:${Math.max(v?2:0,v/mx*100)}%"></div></div><span class="n">${esc(s?sup(v):nf(v))}</span></div>`).join("")}
+
+const svg=$("trend"),tip=$("tip");
+function draw(){
+  if(!D||!document.body.classList.contains("dcv"))return;
+  const all=D.weeks,n=Math.min(R,all.length),cur=all.slice(-n),prev=all.slice(-2*n,-n);
+  const W=svg.clientWidth||600,H=280,L=40,Rt=14,T=14,B=30;
+  const vals=[...cur.map(w=>+w.reached),...prev.map(w=>+w.reached)],mx=Math.ceil(Math.max(10,...vals)/50)*50;
+  const x=i=>L+(n<2?0:i*(W-L-Rt)/(n-1)),y=v=>T+(H-T-B)*(1-v/mx);
+  let g="";for(let t=0;t<=4;t++){const v=mx*t/4;g+=`<line x1="${L}" x2="${W-Rt}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+  const step=Math.ceil(n/(W<520?4:7));
+  cur.forEach((w,i)=>{if(i%step===0||i===n-1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${i===n-1?"end":i===0?"start":"middle"}">${esc(md(dateOf(w.week)))}</text>`});
+  const path=a=>a.map((w,i)=>`${i?"L":"M"}${x(i+(n-a.length)).toFixed(1)},${y(+w.reached).toFixed(1)}`).join("");
+  if(prev.length)g+=`<path d="${path(prev)}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g+=`<path d="${path(cur)}" fill="none" stroke="var(--s1)" stroke-width="2.5"/>`;
+  g+=`<circle cx="${x(n-1)}" cy="${y(+cur[n-1].reached)}" r="5" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/>`;
+  g+=`<line id="xh" y1="${T}" y2="${H-B}" stroke="var(--soft)" stroke-dasharray="2 3" opacity="0"/><circle id="dot" r="5" fill="var(--s1)" stroke="var(--card)" stroke-width="2" opacity="0"/>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=g;
+  svg.onpointermove=e=>{const bx=svg.getBoundingClientRect(),px=(e.clientX-bx.left)*W/bx.width;
+    const i=Math.max(0,Math.min(n-1,Math.round((px-L)/((W-L-Rt)/Math.max(1,n-1)))));const w=cur[i],pv=prev[i-(n-prev.length)];
+    const xh=$("xh"),dot=$("dot");xh.setAttribute("x1",x(i));xh.setAttribute("x2",x(i));xh.setAttribute("opacity",1);
+    dot.setAttribute("cx",x(i));dot.setAttribute("cy",y(+w.reached));dot.setAttribute("opacity",1);
+    tip.textContent=`Week of ${md(dateOf(w.week))}: ${nf(w.reached)} reached${pv?` · previous period ${nf(pv.reached)}`:""}`;
+    tip.style.left=Math.min(bx.width-100,Math.max(100,x(i)*bx.width/W))+"px";tip.style.top=y(+w.reached)*bx.height/H+"px";tip.style.opacity=1};
+  svg.onpointerleave=()=>{tip.style.opacity=0;const xh=$("xh"),dot=$("dot");xh&&xh.setAttribute("opacity",0);dot&&dot.setAttribute("opacity",0)};
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+
+$("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;R=+b.dataset.r;
+  [...$("seg").children].forEach(x=>x.setAttribute("aria-pressed",x===b));if(D)dash()};
+$("apply").onclick=()=>{try{const j=JSON.parse($("paste").value);if(!Array.isArray(j.weeks)||!j.weeks.length)throw new Error("it needs a weeks list");
+  D=j;D.updated=D.updated||j.weeks[j.weeks.length-1].week;$("perr").textContent="Applied.";glance();dash()}catch(err){$("perr").textContent="Couldn't read that: "+err.message}};
+
+/* views */
+function route(){
+  const dc=location.hash==="#data-center";
+  document.body.classList.toggle("dcv",dc);
+  if(dc)$("navdc").setAttribute("aria-current","page");else $("navdc").removeAttribute("aria-current");
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("video[autoplay]").forEach(v=>{if(dc||still)v.pause();else v.play().catch(()=>{})});
+  if(dc){scrollTo(0,0);draw()}
+}
+addEventListener("hashchange",route);route();
+
+const j=window.FIF_DATA;
+if(j&&Array.isArray(j.weeks)&&j.weeks.length){D=j;$("paste").value=JSON.stringify({updated:j.updated,milestones:j.milestones,weeks:j.weeks.slice(-2)},null,1);glance();dash()}
+else{$("gl").innerHTML='<p class="small">Weekly numbers could not load.</p>';$("tiles").innerHTML='<p class="small">Weekly numbers could not load.</p>'}
+}
+</script>
+</body>
+</html>
